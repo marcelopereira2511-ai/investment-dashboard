@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Dark mode driven by a `data-theme` attribute (manual toggle), not only OS preference. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-inverted: #ffffff;
+  --color-active-surface: #f1f5f9;
+  --color-status-ok: #0d9488;
+  --color-status-warn: #d97706;
+  --color-status-error: #dc2626;
+  --color-ring: #64748b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.12);
+
+  /* Single/dual-series charts (deviation bars, value-vs-contributions line): neutral slate
+     only. Status colors stay reserved for alerts/badges. */
+  --chart-series-1: #475569;
+  --chart-series-2: #64748b;
+  --chart-series-3: #94a3b8;
+  --chart-series-4: #cbd5e1;
+  --chart-series-5: #334155;
+  --chart-series-6: #1e293b;
+  --chart-series-7: #0f172a;
+
+  /* Multi-series categorical charts only (History's per-asset drift lines) — a monochrome
+     slate ramp reads as "nearly identical" once you have 7 lines. Hues chosen for pairwise
+     CIE Lab deltaE >= 40 (a "just noticeable difference" is ~2-3) and contrast >= 3.0
+     against the light background; verified with a script, not by eye. */
+  --chart-categorical-1: #9027a5;
+  --chart-categorical-2: #27a527;
+  --chart-categorical-3: #a55127;
+  --chart-categorical-4: #2790a5;
+  --chart-categorical-5: #2751a5;
+  --chart-categorical-6: #a59027;
+  --chart-categorical-7: #a52766;
+}
+
+[data-theme='dark'] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-border: #334155;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-text-inverted: #0f172a;
+  --color-active-surface: #334155;
+  --color-status-ok: #2dd4bf;
+  --color-status-warn: #fbbf24;
+  --color-status-error: #f87171;
+  --color-ring: #94a3b8;
+
+  --chart-series-1: #cbd5e1;
+  --chart-series-2: #94a3b8;
+  --chart-series-3: #64748b;
+  --chart-series-4: #475569;
+  --chart-series-5: #e2e8f0;
+  --chart-series-6: #f1f5f9;
+  --chart-series-7: #ffffff;
+
+  /* Same deltaE/contrast verification, tuned lighter for the dark background. */
+  --chart-categorical-1: #b976db;
+  --chart-categorical-2: #76db76;
+  --chart-categorical-3: #db9876;
+  --chart-categorical-4: #76cadb;
+  --chart-categorical-5: #7698db;
+  --chart-categorical-6: #dbdb76;
+  --chart-categorical-7: #db7698;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
